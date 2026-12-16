@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: denis-digital-site
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: public
+
