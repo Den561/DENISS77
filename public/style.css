@@ -123,7 +123,7 @@ h1 em,h2 em{font-style:normal}
 .request-preview-wrap{margin-top:28px;padding-top:22px;border-top:1px solid #dbe1e9}.request-preview-title{margin:0 0 10px;color:#647184;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .request-preview{max-width:650px;padding:16px 18px;border-radius:15px;background:#c9e0ff;color:#214d83;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
 .request-actions{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-top:24px}.request-submit{display:inline-flex;align-items:center;gap:25px;padding:15px 22px;border:0;border-radius:13px;background:#111923;color:#fff;font:800 13px 'Manrope',Arial,sans-serif;cursor:pointer;box-shadow:0 8px 18px #17243825;transition:.2s}.request-submit:hover{background:#168bd0;transform:translateY(-2px)}.request-submit span{font-size:18px}.request-submit.request-max{background:#168b78}.request-submit.request-max:hover{background:#11715f}.request-personal{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;padding:15px 22px;border:1px solid #cbd5e1;border-radius:13px;background:#fff;color:#172438;text-decoration:none;font:800 13px 'Manrope',Arial,sans-serif;transition:.2s}.request-personal:hover{border-color:#168bd0;color:#168bd0;transform:translateY(-2px)}.request-personal span{font-size:18px}.request-status{flex:1;min-width:220px;margin:0;color:#748195;font-size:11px;line-height:1.6}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:760px){.request-section{padding-top:70px;padding-bottom:75px}.request-card{padding:22px 17px;border-radius:18px}.request-sentence{font-size:22px;gap:7px}.choice select{font-size:17px;padding:6px 32px 7px 10px}.choice:after{right:9px;font-size:16px}.request-actions{align-items:stretch}.request-submit,.request-submit.request-max{background:#168b78}.request-submit.request-max:hover{background:#11715f}.request-personal{justify-content:space-between;width:100%}.request-status{min-width:100%}}
+@media(max-width:760px){.request-section{padding-top:70px;padding-bottom:75px}.request-card{padding:22px 17px;border-radius:18px}.request-sentence{font-size:22px;gap:7px}.choice select{font-size:17px;padding:6px 32px 7px 10px}.choice:after{right:9px;font-size:16px}.request-actions{align-items:stretch}.request-submit,.request-personal{justify-content:space-between;width:100%}.request-status{min-width:100%}}
 
 
 /* Request form: more compact typography and longer lines */
@@ -241,5 +241,6 @@ h1 em,h2 em{font-style:normal}
   .request-field{padding:15px}
   .request-field-title{min-height:0;margin-bottom:10px}
 }
+
 
 
