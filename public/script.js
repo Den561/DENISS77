@@ -123,6 +123,17 @@ if (menuButton && nav) {
     }
     window.open(shareUrl, '_blank', 'noopener,noreferrer');
   });
+  get('request-send-max')?.addEventListener('click', async () => {
+    const message = buildMessage();
+    const shareUrl = `https://max.ru/:share?text=${encodeURIComponent(message)}`;
+    window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    try {
+      await navigator.clipboard.writeText(message);
+      status.textContent = 'Текст скопирован. В MAX выберите чат со мной и отправьте заявку.';
+    } catch (error) {
+      status.textContent = 'В MAX открылся экран отправки. Если текст не подставился, скопируйте заявку из блока выше.';
+    }
+  });
   update();
 })();
 
