@@ -18,6 +18,17 @@ html{scroll-behavior:smooth}body{margin:0;background:#e8edf5;color:#111923;font-
 /* Telegram bot service visual */
 .s3{background-image:radial-gradient(circle at 72% 32%,#d9d1b9 0 9%,transparent 9.5%),radial-gradient(circle at 72% 32%,transparent 0 20%,#e4ddc7a0 20.5% 21%,transparent 21.5%),linear-gradient(145deg,#111d2b,#2476a5)}
 
+.pricing-intro{max-width:620px;margin:-16px auto 30px;color:#a9b5c5;font-size:12px;line-height:1.7}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left}
+.price-card{min-height:230px;padding:22px;border:1px solid #29384a;border-radius:14px;background:linear-gradient(145deg,#1b2635,#141a23);display:flex;flex-direction:column;align-items:flex-start}
+.price-card>span{color:#62bff2;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.price-card h3{margin:18px 0 10px;color:#e8edf5;font-size:19px}
+.price-card strong{color:#79caff;font-size:20px}
+.price-card p{margin:12px 0 18px;color:#a9b5c5;font-size:11px;line-height:1.7}
+.price-card a{margin-top:auto;color:#8ccfff;font-size:10px}
+.price-card a:hover{color:#fff}
+@media(max-width:760px){.price-grid{grid-template-columns:1fr}.price-card{min-height:0}}
+
 /* Developer portfolio color refinement */
 body{background:#11151c;color:#e8edf5}
 .header,.footer{background:#11151c}
