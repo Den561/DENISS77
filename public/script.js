@@ -97,9 +97,9 @@ if (menuButton && nav) {
   });
 })();
 
-// Request builder: update the live message as the visitor changes choices.
+// Request builder: update the message and open the selected messenger.
 (() => {
-  const ids = ['request-service','request-goal','request-start','request-deadline','request-budget'];
+  const ids = ['request-service', 'request-goal', 'request-start', 'request-deadline', 'request-budget'];
   const get = id => document.getElementById(id);
   const preview = get('request-preview');
   const extra = get('request-extra');
@@ -107,33 +107,46 @@ if (menuButton && nav) {
   if (!preview || !extra || !status) return;
   const buildMessage = () => {
     const values = ids.map(id => get(id)?.value || '');
+    const lines = [
+      'Привет, Денис!',
+      `Услуга: ${values[0]}`,
+      `Задача: ${values[1]}`,
+      `Начало: ${values[2]}`,
+      `Срок: ${values[3]}`,
+      `Бюджет: ${values[4]}`
+    ];
     const detail = extra.value.trim();
-    return `Привет, Денис! Меня интересует ${values[0]}. Задача — ${values[1]}. Хочу стартовать ${values[2]}, уложиться нужно ${values[3]}, бюджет — ${values[4]}.${detail ? `\n\nДополнительно: ${detail}` : ''}`;
+    if (detail) lines.push(`Дополнительно: ${detail}`);
+    return lines.join('\n');
   };
   const update = () => { preview.textContent = buildMessage(); };
   [...ids, 'request-extra'].forEach(id => get(id)?.addEventListener('input', update));
-  get('request-send')?.addEventListener('click', async () => {
+  const openMessenger = async messenger => {
     const message = buildMessage();
-    const shareUrl = `https://t.me/myprofil_botbot?text=${encodeURIComponent(message)}`;
+    const url = messenger === 'Telegram'
+      ? `https://t.me/myprofil_botbot?text=${encodeURIComponent(message)}`
+      : `https://max.ru/:share?text=${encodeURIComponent(message)}`;
+    let copying;
     try {
-      await navigator.clipboard.writeText(message);
-      status.textContent = 'Текст скопирован! Открываю @myprofil_botbot. Проверьте сообщение и отправьте его боту.';
+      copying = navigator.clipboard?.writeText(message);
     } catch (error) {
-      status.textContent = 'Если текст не скопировался автоматически, скопируйте его из предпросмотра. Открываю @myprofil_botbot.';
+      copying = null;
     }
-    window.open(shareUrl, '_blank', 'noopener,noreferrer');
-  });
-  get('request-send-max')?.addEventListener('click', async () => {
-    const message = buildMessage();
-    const shareUrl = `https://max.ru/:share?text=${encodeURIComponent(message)}`;
-    window.open(shareUrl, '_blank', 'noopener,noreferrer');
+    window.open(url, '_blank', 'noopener,noreferrer');
     try {
-      await navigator.clipboard.writeText(message);
-      status.textContent = 'Текст скопирован. В MAX выберите чат со мной и отправьте заявку.';
+      if (!copying) throw new Error('Clipboard unavailable');
+      await copying;
+      status.textContent = messenger === 'Telegram'
+        ? 'Заявка скопирована. Проверьте чат с ботом Telegram и отправьте сообщение. Если поле пустое, вставьте текст.'
+        : 'Заявка скопирована. В MAX выберите нужный чат и отправьте сообщение.';
     } catch (error) {
-      status.textContent = 'В MAX открылся экран отправки. Если текст не подставился, скопируйте заявку из блока выше.';
+      status.textContent = messenger === 'Telegram'
+        ? 'Скопируйте текст заявки из блока выше и отправьте его боту в Telegram.'
+        : 'В MAX выберите нужный чат. Если текст не появился, скопируйте его из блока выше.';
     }
-  });
+  };
+  get('request-send')?.addEventListener('click', () => openMessenger('Telegram'));
+  get('request-send-max')?.addEventListener('click', () => openMessenger('MAX'));
   update();
 })();
 
