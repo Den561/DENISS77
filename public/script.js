@@ -125,7 +125,7 @@ if (menuButton && nav) {
     const message = buildMessage();
     const url = messenger === 'Telegram'
       ? `https://t.me/myprofil_botbot?text=${encodeURIComponent(message)}`
-      : `https://max.ru/:share?text=${encodeURIComponent(message)}`;
+      : "https://max.ru/u/f9LHodD0cOLZV7oyKuU7qcsRhkHBgCQUXW38ubNgBUfaaHOgDLTGY7-f8NE";
     let copying;
     try {
       copying = navigator.clipboard?.writeText(message);
@@ -138,11 +138,11 @@ if (menuButton && nav) {
       await copying;
       status.textContent = messenger === 'Telegram'
         ? 'Заявка скопирована. Проверьте чат с ботом Telegram и отправьте сообщение. Если поле пустое, вставьте текст.'
-        : 'Заявка скопирована. В MAX выберите нужный чат и отправьте сообщение.';
+        : 'Заявка скопирована. В чате Дениса в MAX вставьте текст и отправьте сообщение.';
     } catch (error) {
       status.textContent = messenger === 'Telegram'
         ? 'Скопируйте текст заявки из блока выше и отправьте его боту в Telegram.'
-        : 'В MAX выберите нужный чат. Если текст не появился, скопируйте его из блока выше.';
+        : 'Откройте чат Дениса в MAX и отправьте текст заявки из блока выше.';
     }
   };
   get('request-send')?.addEventListener('click', () => openMessenger('Telegram'));
